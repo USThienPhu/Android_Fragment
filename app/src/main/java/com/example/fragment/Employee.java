@@ -15,4 +15,10 @@ public class Employee {
         this.classes = Class;
         this.avgPoints = AvgP;
     }
+
+    public Integer getAva() {return ava;}
+    public String getids() {return ids;}
+    public String getclass() {return classes;}
+    public String getName() {return names;}
+    public float getAvgP() {return avgPoints;}
 }

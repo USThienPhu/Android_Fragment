@@ -44,6 +44,7 @@ public class MainActivity extends FragmentActivity implements MainCallbacks{
         }
         if (sender.equals("RED-FRAG")) {
             try {
+                Log.d("TMP_MAIN", "Gọi onMsgFromMainToFragment với action");
                 blueFragment.onMsgFromMainToFragment(position);
             } catch (Exception e) {
                 Log.e("ERROR", "onStrFromFragToMain " + e.getMessage());

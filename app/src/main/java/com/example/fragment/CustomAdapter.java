@@ -3,6 +3,7 @@ package com.example.fragment;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Interpolator;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,18 +12,19 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-public class CustomAdapter extends ArrayAdapter<String> {
+import java.util.ArrayList;
+
+public class CustomAdapter extends ArrayAdapter<Employee> {
     Context context;
-    Integer[] ava;
-    String[] id;
+
+    ArrayList<Employee> _emList;
     private int selectedPosition = -1;
 
-    public CustomAdapter (Context context, Integer[] ava, String[] id)
+    public CustomAdapter (Context context, ArrayList<Employee> emList)
     {
-        super(context, R.layout.listview_row, id);
+        super(context, R.layout.listview_row, emList);
         this.context = context;
-        this.ava = ava;
-        this.id = id;
+        this._emList  = emList;
     }
 
     public void setSelectedPosition(int position) {
@@ -30,16 +32,22 @@ public class CustomAdapter extends ArrayAdapter<String> {
         notifyDataSetChanged();
     }
 
+    public Employee getEmployee(int position)
+    {
+        return _emList.get(position);
+    }
+
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         ViewHolder holder;
+        Employee employee = getEmployee(position);
 
         if (convertView == null) {
             LayoutInflater inflater = ((Activity) context).getLayoutInflater();
             convertView = inflater.inflate(R.layout.listview_row, parent, false);
 
             holder = new ViewHolder();
-            holder.rowContainer = convertView.findViewById(R.id.row_container); // Root layout
+            holder.rowContainer = convertView.findViewById(R.id.row_container);
             holder.avatar = convertView.findViewById(R.id.avatar);
             holder.identify = convertView.findViewById(R.id.identify);
 
@@ -48,8 +56,8 @@ public class CustomAdapter extends ArrayAdapter<String> {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        holder.identify.setText(id[position]);
-        holder.avatar.setImageResource(ava[position]);
+        holder.identify.setText(employee.getids());
+        holder.avatar.setImageResource(employee.getAva());
 
         if (position == selectedPosition) {
             holder.rowContainer.setBackground(createStripeDrawable());
