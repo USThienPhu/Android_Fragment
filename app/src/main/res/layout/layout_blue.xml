@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/blueTxtView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your selection is ..."
+        android:background="#7FCADB"
+        android:textSize="15dp"/>
+    <ListView
+        android:id="@+id/listView"
+        android:layout_width="match_parent"
+        android:background="#BFECF5"
+        android:layout_height="match_parent"/>
+    
+</LinearLayout>
