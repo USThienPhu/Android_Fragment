@@ -1,5 +1,5 @@
 package com.example.fragment;
 
 public interface FragmentCallbacks {
-    public void onMsgFromMainToFragment(int position);
+    public void onMsgFromMainToFragment(Object data);
 }

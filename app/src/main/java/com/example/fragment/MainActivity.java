@@ -12,15 +12,27 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentTransaction;
 
-public class MainActivity extends FragmentActivity implements MainCallbacks{
+import com.example.fragment.Repository.DataProvider;
+import com.example.fragment.Repository.IRepository;
+import com.example.fragment.Repository.MockData;
+
+import java.util.ArrayList;
+
+public class MainActivity extends FragmentActivity implements MainCallbacks, DataProvider {
     FragmentTransaction ft;
     FragmentBlue blueFragment;
     FragmentRed redFragment;
+    IRepository _repo;
+    ArrayList<Employee> emList;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        _repo = new MockData();
+        emList = _repo.getAll();
 
         ft = getSupportFragmentManager().beginTransaction();
         blueFragment = FragmentBlue.newInstance("first-blue");
@@ -34,10 +46,13 @@ public class MainActivity extends FragmentActivity implements MainCallbacks{
 
     }
 
-    public void onMsgFromFragToMain(String sender, int position) {
+    public void onMsgFromFragToMain(String sender, Object data) {
         if (sender.equals("BLUE-FRAG")) {
             try {
-                redFragment.onMsgFromMainToFragment(position);
+                if (data instanceof Employee ) {
+                    Employee em = (Employee) data;
+                    redFragment.onMsgFromMainToFragment(em);
+                }
             } catch (Exception e) {
                 Log.e("ERROR", "onStrFromFragToMain " + e.getMessage());
             }
@@ -45,12 +60,24 @@ public class MainActivity extends FragmentActivity implements MainCallbacks{
         if (sender.equals("RED-FRAG")) {
             try {
                 Log.d("TMP_MAIN", "Gọi onMsgFromMainToFragment với action");
-                blueFragment.onMsgFromMainToFragment(position);
+                if (data instanceof ActionType ) {
+                    ActionType action = (ActionType) data;
+                    blueFragment.onMsgFromMainToFragment(action);
+                }
             } catch (Exception e) {
                 Log.e("ERROR", "onStrFromFragToMain " + e.getMessage());
             }
         }
 
+    }
+    @Override
+    public boolean isFirst(Employee e) {
+        return emList.indexOf(e) == 0;
+    }
+
+    @Override
+    public boolean isLast(Employee e) {
+        return emList.indexOf(e) == emList.size() - 1;
     }
 
 

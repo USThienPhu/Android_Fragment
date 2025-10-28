@@ -22,36 +22,6 @@ public class FragmentRed extends Fragment implements FragmentCallbacks {
     Button next;
     Button last;
 
-    String[] ids = {
-            "A1_3412", "A1_5623", "A1_7841",
-            "A2_2298", "A2_4531", "A2_6704",
-            "A3_1189", "A3_3375", "A3_5942",
-            "A4_2047", "A4_4629", "A4_8391",
-            "A5_1523", "A5_3784",  "A5_6940"
-    };
-    String[] names = {
-            "Trần Văn An", "Nguyễn Thị Bình", "Phạm Quốc Cẩn",
-            "Lê Thị Duyên", "Hoàng Văn Em", "Vũ Thị Huỳnh",
-            "Ngô Minh Gia", "Bùi Anh Hải", "Đỗ Lan Ý Như",
-            "Lý Văn Kiệt", "Phan Thị Loan", "Đặng Quốc Mạnh",
-            "Cao Minh Ngọc", "Nguyễn Hồng Oanh", "Phạm Hải Phúc"
-    };
-
-    String[] classes = {
-            "A1", "A1", "A1",
-            "A2", "A2", "A2",
-            "A3", "A3", "A3",
-            "A4", "A4", "A4",
-            "A5", "A5", "A5"
-    };
-
-    float[] avgPoints = {
-            8.5f, 7.2f, 9.1f,
-            6.8f, 8.0f, 7.5f,
-            9.3f, 6.9f, 7.8f,
-            8.7f, 6.5f, 7.0f,
-            8.9f, 7.6f, 9.4f
-    };
     public static FragmentRed newInstance(String strArg1) {
         FragmentRed fragment = new FragmentRed();
         Bundle bundle = new Bundle();
@@ -91,28 +61,30 @@ public class FragmentRed extends Fragment implements FragmentCallbacks {
             Log.e("RED BUNDLE ERROR –", e.getMessage());
         }
 
+
         previous.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                main.onMsgFromFragToMain("RED-FRAG", 1);
+
+                main.onMsgFromFragToMain("RED-FRAG", ActionType.PREVIOUS);
             }
         });
         first.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                main.onMsgFromFragToMain("RED-FRAG", 0);
+                main.onMsgFromFragToMain("RED-FRAG", ActionType.FIRST);
             }
         });
         next.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                main.onMsgFromFragToMain("RED-FRAG", 2);
+                main.onMsgFromFragToMain("RED-FRAG", ActionType.NEXT);
             }
         });
         last.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                main.onMsgFromFragToMain("RED-FRAG", 3);
+                main.onMsgFromFragToMain("RED-FRAG", ActionType.LAST);
             }
         });
 
@@ -120,22 +92,22 @@ public class FragmentRed extends Fragment implements FragmentCallbacks {
         return view_layout_red;
     }
 
-    private void updateButtonState(int position) {
-        boolean isFirst = position == 0;
-        boolean isLast = position == ids.length - 1;
-
+    private void updateButtonState(Employee em) {
+        boolean isFirst = main.isFirst(em);
+        boolean isLast = main.isLast(em);
         first.setEnabled(!isFirst);
         previous.setEnabled(!isFirst);
         next.setEnabled(!isLast);
         last.setEnabled(!isLast);
     }
     @Override
-    public void onMsgFromMainToFragment(int position) {
-        txtV1.setText(ids[position]);
-        txtV2.setText("Họ tên: " + names[position]);
-        txtV3.setText("Lớp: " + classes[position]);
-        txtV4.setText("Điểm trung bình: " + avgPoints[position]);
-        updateButtonState(position);
+    public void onMsgFromMainToFragment(Object data) {
+        Employee em = (Employee) data;
+        txtV1.setText(em.getids());
+        txtV2.setText("Họ tên: " + em.getName());
+        txtV3.setText("Lớp: " + em.getclass());
+        txtV4.setText("Điểm trung bình: " + em.getAvgP());
+        updateButtonState(em);
     }
 
 }

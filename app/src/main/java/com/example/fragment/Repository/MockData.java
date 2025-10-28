@@ -28,14 +28,14 @@ public class MockData implements IRepository{
         Employee em7  = new Employee(R.drawable.image7,  "A3_1189", "Ngô Minh Gia",      "A3", 9.3f);
         Employee em8  = new Employee(R.drawable.image8,  "A3_3375", "Bùi Anh Hải",       "A3", 6.9f);
         Employee em9  = new Employee(R.drawable.image9,  "A3_5942", "Đỗ Lan Ý Như",      "A3", 7.8f);
-
-        Employee em10 = new Employee(R.drawable.image10, "A4_2047", "Lý Văn Kiệt",       "A4", 8.7f);
-        Employee em11 = new Employee(R.drawable.image11, "A4_4629", "Phan Thị Loan",     "A4", 6.5f);
-        Employee em12 = new Employee(R.drawable.image12, "A4_8391", "Đặng Quốc Mạnh",    "A4", 7.0f);
-
-        Employee em13 = new Employee(R.drawable.image13, "A5_1523", "Cao Minh Ngọc",     "A5", 8.9f);
-        Employee em14 = new Employee(R.drawable.image14, "A5_3784", "Nguyễn Hồng Oanh",  "A5", 7.6f);
-        Employee em15 = new Employee(R.drawable.image15, "A5_6940", "Phạm Hải Phúc",     "A5", 9.4f);
+//
+//        Employee em10 = new Employee(R.drawable.image10, "A4_2047", "Lý Văn Kiệt",       "A4", 8.7f);
+//        Employee em11 = new Employee(R.drawable.image11, "A4_4629", "Phan Thị Loan",     "A4", 6.5f);
+//        Employee em12 = new Employee(R.drawable.image12, "A4_8391", "Đặng Quốc Mạnh",    "A4", 7.0f);
+//
+//        Employee em13 = new Employee(R.drawable.image13, "A5_1523", "Cao Minh Ngọc",     "A5", 8.9f);
+//        Employee em14 = new Employee(R.drawable.image14, "A5_3784", "Nguyễn Hồng Oanh",  "A5", 7.6f);
+//        Employee em15 = new Employee(R.drawable.image15, "A5_6940", "Phạm Hải Phúc",     "A5", 9.4f);
 
         employees.add(em1);
         employees.add(em2);
@@ -46,12 +46,12 @@ public class MockData implements IRepository{
         employees.add(em7);
         employees.add(em8);
         employees.add(em9);
-        employees.add(em10);
-        employees.add(em11);
-        employees.add(em12);
-        employees.add(em13);
-        employees.add(em14);
-        employees.add(em15);
+//        employees.add(em10);
+//        employees.add(em11);
+//        employees.add(em12);
+//        employees.add(em13);
+//        employees.add(em14);
+//        employees.add(em15);
 
 
         return employees;

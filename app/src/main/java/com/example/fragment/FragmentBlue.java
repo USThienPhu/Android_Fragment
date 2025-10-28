@@ -22,19 +22,6 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
     TextView txtMsg;
     ListView lstView;
 
-    IRepository _repo;
-    ArrayList<Employee> emList;
-
-//    Integer[] ava = {
-//            R.drawable.image1, R.drawable.image2, R.drawable.image3, R.drawable.image4, R.drawable.image5,
-//            R.drawable.image6, R.drawable.image7, R.drawable.image8, R.drawable.image9, R.drawable.image10,
-//            R.drawable.image11, R.drawable.image12, R.drawable.image13, R.drawable.image14, R.drawable.image15
-//    };
-//    String[] ids = {
-//            "A1_3412", "A1_5623", "A1_7841", "A2_2298", "A2_4531", "A2_6704",
-//            "A3_1189", "A3_3375", "A3_5942", "A4_2047", "A4_4629", "A4_8391",
-//            "A5_1523", "A5_3784",  "A5_6940"
-//    };
     int currentPosition = 0;
 
     public static FragmentBlue newInstance(String strArg) {
@@ -51,24 +38,6 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
         try {
             context = getActivity();
             main = (MainActivity) getActivity();
-
-            _repo = new MockData();
-            emList = _repo.getAll();
-
-            if (emList != null)
-            {
-                Log.d("Check data", "Size: " + emList.size());
-                for (Employee e : emList)
-                {
-                    Log.d("Check data", e.getids() + " - " + e.getName());
-                }
-            }
-            else
-            {
-                Log.d("Check data", "Null");
-            }
-
-
         } catch (IllegalStateException e) {
             throw new IllegalStateException("MainActivity must implement callbacks");
         }
@@ -82,7 +51,7 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
         txtMsg = layout_blue.findViewById(R.id.blueTxtView);
         lstView  = layout_blue.findViewById(R.id.listView);
 
-        CustomAdapter adapter = new CustomAdapter(context, emList);
+        CustomAdapter adapter = new CustomAdapter(context, main.emList);
 
         lstView.setAdapter(adapter);
         lstView.setSelection(0);
@@ -94,8 +63,8 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
         lstView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View v, int position, long id) {
-                main.onMsgFromFragToMain("BLUE-FRAG",  position);
-                Employee emp = emList.get(position);
+                Employee emp = main.emList.get(position);
+                main.onMsgFromFragToMain("BLUE-FRAG",  emp);
                 txtMsg.setText("Mã số: " + emp.getids());
                 currentPosition = position;
                 CustomAdapter adapter = (CustomAdapter) lstView.getAdapter();
@@ -106,21 +75,22 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
     }
 
     @Override
-    public void onMsgFromMainToFragment(int action) {
+    public void onMsgFromMainToFragment(Object data) {
+        ActionType action = (ActionType) data;
         if (lstView == null || txtMsg == null) return;
 
-        int total = emList.size();
+        int total = main.emList.size();
         switch (action) {
-            case 0:
+            case FIRST:
                 currentPosition = 0;
                 break;
-            case 1:
+            case PREVIOUS:
                 if (currentPosition > 0) currentPosition--;
                 break;
-            case 2:
+            case NEXT:
                 if (currentPosition < total - 1) currentPosition++;
                 break;
-            case 3:
+            case LAST:
                 currentPosition = total - 1;
                 break;
         }
@@ -129,9 +99,9 @@ public class FragmentBlue extends Fragment implements FragmentCallbacks{
         adapter.setSelectedPosition(currentPosition);
 
         lstView.smoothScrollToPositionFromTop(currentPosition, 0);
-        String tmp = emList.get(currentPosition).getids();
-        Log.d("TMP_CHECKING", tmp);
+        Employee currentEm = main.emList.get(currentPosition);
+        String tmp = currentEm.getids();
         txtMsg.setText("Mã số: " + tmp);
-        main.onMsgFromFragToMain("BLUE-FRAG", currentPosition);
+        main.onMsgFromFragToMain("BLUE-FRAG", currentEm);
     }
 }
